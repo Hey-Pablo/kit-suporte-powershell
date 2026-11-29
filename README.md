@@ -1,6 +1,8 @@
 # Kit de Scripts PowerShell para Suporte
 
-> **Demonstração:** em breve (GIF curto dos scripts rodando no Windows)
+![Demonstração do kit de suporte](docs/demo.gif)
+
+> Saída simulada com dados fictícios: os scripts usam recursos do Windows e não rodam aqui na demonstração.
 
 > **Status: concluído.** 7 scripts e módulo prontos, 23 testes Pester e CI (Pester + PSScriptAnalyzer). Cmdlets só do Windows foram testados com mocks: o Pablo precisa rodar os scripts num Windows real.
 
@@ -23,6 +25,14 @@ No atendimento de suporte, as mesmas perguntas se repetem em toda máquina: qual
 | Evidência para o chamado | `New-RelatorioSuporte.ps1` | `.\scripts\New-RelatorioSuporte.ps1 -Saida .\relatorio.html` |
 
 Um exemplo do relatório, com dados fictícios, está em `exemplos/relatorio-exemplo.html`.
+
+## Telas
+
+Saída simulada com dados fictícios dos scripts `Get-SaudeDisco.ps1`, `Test-RedeBasico.ps1` e `Get-InventarioPC.ps1`:
+
+![Saída dos scripts](docs/telas-terminal.png)
+
+A página usada para gerar o GIF e a imagem está em `tools/demo-terminal.html`.
 
 ## Como rodar
 

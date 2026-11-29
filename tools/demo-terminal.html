@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Kit de Suporte - demonstração</title>
+<style>
+body{margin:0;background:#0b0f14;font:20px/1.5 "DejaVu Sans Mono",monospace;color:#d7dde4}
+#win{margin:30px auto;width:1100px;background:#012456;border-radius:10px;box-shadow:0 10px 40px #000;overflow:hidden}
+#bar{background:#1f2933;padding:10px 16px;font-size:15px;color:#9aa7b4}
+#bar b{color:#e6edf3}
+#term{padding:18px 22px;height:690px;overflow:hidden;white-space:pre;color:#eeedf0}
+.p{color:#ffff66}.g{color:#7ee787}.y{color:#f2cc60}.r{color:#ff7b72}.c{color:#79c0ff}.d{color:#8b98a5}
+#note{text-align:center;color:#8b98a5;font-size:14px;margin-top:-14px}
+</style></head><body>
+<div id="win"><div id="bar"><b>PowerShell</b> &nbsp;·&nbsp; Kit de Suporte &nbsp;·&nbsp; saída simulada com dados fictícios</div><div id="term"></div></div>
+<div id="note">Demonstração com dados fictícios. A execução real exige Windows.</div>
+<script>
+const T=document.getElementById('term');
+const steps=[
+ ['cmd','.\\scripts\\Get-SaudeDisco.ps1'],
+ ['out',`
+<span class="c">Nome  TamanhoGB  LivreGB  PercentualLivre  Status</span>
+<span class="d">----  ---------  -------  ---------------  ------</span>
+C:          476      312               66  <span class="g">OK</span>
+D:          931      118               13  <span class="y">ALERTA</span>
+E:          120        4                3  <span class="r">CRITICO</span>
+`],
+ ['pause',900],
+ ['cmd','.\\scripts\\Test-RedeBasico.ps1 -Portas 443,3389'],
+ ['out',`
+<span class="c">Teste        Alvo             Resultado</span>
+<span class="d">-----        ----             ---------</span>
+Gateway      192.168.0.1      <span class="g">OK  (2 ms)</span>
+DNS          8.8.8.8          <span class="g">OK  (18 ms)</span>
+Internet     example.com      <span class="g">OK</span>
+Porta 443    example.com      <span class="g">Aberta</span>
+Porta 3389   192.168.0.20     <span class="r">Fechada</span>
+`],
+ ['pause',1200],
+ ['cmd','.\\scripts\\Get-InventarioPC.ps1'],
+ ['out',`
+<span class="c">Computador</span>  PC-FILIAL-03
+<span class="c">Sistema</span>     Windows 11 Pro 23H2
+<span class="c">Processador</span> Intel Core i5-10400 (6 nucleos)
+<span class="c">Memoria</span>     16 GB
+<span class="c">IP</span>          192.168.0.45
+`],
+ ['pause',2500]];
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+async function run(){
+ for(const [k,v] of steps){
+  if(k==='cmd'){T.innerHTML+='<span class="p">PS C:\\Suporte&gt; </span>';
+   for(const ch of v){T.innerHTML+=ch.replace('&','&amp;').replace('<','&lt;');await sleep(35)}
+   T.innerHTML+='\n';await sleep(400)}
+  else if(k==='out'){T.innerHTML+=v;await sleep(900)}
+  else await sleep(v);
+ }
+ document.title='done';
+}
+run();
+</script></body></html>
