@@ -1,9 +1,8 @@
 # Kit de Scripts PowerShell para Suporte
 
-![Demonstração do Kit de Suporte](docs/demo-terminal.gif)
-> **⚠️ Simulação com dados fictícios.** O GIF e os prints abaixo mostram a saída simulada dos scripts; a execução real em Windows pode variar (cmdlets CIM, Test-NetConnection, spooler, etc. só funcionam no Windows).
-> 
-> **Status: concluído.** 7 scripts e módulo prontos, 23 testes Pester e CI (Pester + PSScriptAnalyzer).
+> **Demonstração:** ![Demonstração dos scripts](docs/demo.gif)
+
+> **Status: concluído.** 7 scripts e módulo prontos, 23 testes Pester e CI (Pester + PSScriptAnalyzer). Cmdlets só do Windows foram testados com mocks: o Pablo precisa rodar os scripts num Windows real.
 
 Scripts para as tarefas repetitivas de suporte N1/N2 em Windows, prontos para rodar sem instalar nada.
 
@@ -27,31 +26,29 @@ Um exemplo do relatório, com dados fictícios, está em `exemplos/relatorio-exe
 
 ## Telas
 
-> **⚠️ Prints simulados com dados fictícios.** A saída real em Windows pode variar (cmdlets CIM, Test-NetConnection, spooler, registro só funcionam no Windows).
+### Tela Inicial — Inventário do PC
 
-### Get-InventarioPC.ps1 - Inventário de Hardware
+O script `Get-InventarioPC.ps1` coleta hardware, sistema, memória, processador, discos e IPs.
 
-![Get-InventarioPC](docs/img/Get-InventarioPC.png)
+![Tela Inicial](docs/desktop-home.png)
 
-Coleta informações detalhadas do hardware: computador, BIOS, processador, memória, sistema operacional, IPs e discos.
+### Testes de Rede
 
-### Test-RedeBasico.ps1 - Diagnóstico de Rede
+O script `Test-RedeBasico.ps1` testa gateway, DNS, internet e portas TCP.
 
-![Test-RedeBasico](docs/img/Test-RedeBasico.png)
+![Testes de Rede](docs/desktop-results.png)
 
-Verifica gateway, DNS, conectividade com internet e portas TCP específicas.
+### Saúde dos Discos
 
-### Get-SaudeDisco.ps1 - Status dos Discos
+O script `Get-SaudeDisco.ps1` mostra espaço livre e status dos volumes e discos físicos.
 
-![Get-SaudeDisco](docs/img/Get-SaudeDisco.png)
+![Saúde dos Discos](docs/mobile-home.png)
 
-Mostra uso de disco, espaço livre e classifica o status (OK, ALERTA, CRITICO).
+### Software Instalado e Relatório
 
-### Get-SoftwareInstalado.ps1 - Software Instalado
+`Get-SoftwareInstalado.ps1` lista programas do registro; `New-RelatorioSuporte.ps1` gera HTML autossuficiente.
 
-![Get-SoftwareInstalado](docs/img/Get-SoftwareInstalado.png)
-
-Lista o software instalado via registro do Windows, exportável para CSV.
+![Software e Relatório](docs/mobile-results.png)
 
 ## Como rodar
 
