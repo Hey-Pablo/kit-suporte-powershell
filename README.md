@@ -1,6 +1,8 @@
 # Kit de Scripts PowerShell para Suporte
 
-> **Demonstração:** ![Demonstração dos scripts](docs/demo.gif)
+![Demonstração do kit de suporte](docs/demo.gif)
+
+> Saída simulada com dados fictícios: os scripts usam recursos do Windows e não rodam aqui na demonstração.
 
 > **Status: concluído.** 7 scripts e módulo prontos, 23 testes Pester e CI (Pester + PSScriptAnalyzer). Cmdlets só do Windows foram testados com mocks: o Pablo precisa rodar os scripts num Windows real.
 
@@ -26,29 +28,11 @@ Um exemplo do relatório, com dados fictícios, está em `exemplos/relatorio-exe
 
 ## Telas
 
-### Tela Inicial — Inventário do PC
+Saída simulada com dados fictícios dos scripts `Get-SaudeDisco.ps1`, `Test-RedeBasico.ps1` e `Get-InventarioPC.ps1`:
 
-O script `Get-InventarioPC.ps1` coleta hardware, sistema, memória, processador, discos e IPs.
+![Saída dos scripts](docs/telas-terminal.png)
 
-![Tela Inicial](docs/desktop-home.png)
-
-### Testes de Rede
-
-O script `Test-RedeBasico.ps1` testa gateway, DNS, internet e portas TCP.
-
-![Testes de Rede](docs/desktop-results.png)
-
-### Saúde dos Discos
-
-O script `Get-SaudeDisco.ps1` mostra espaço livre e status dos volumes e discos físicos.
-
-![Saúde dos Discos](docs/mobile-home.png)
-
-### Software Instalado e Relatório
-
-`Get-SoftwareInstalado.ps1` lista programas do registro; `New-RelatorioSuporte.ps1` gera HTML autossuficiente.
-
-![Software e Relatório](docs/mobile-results.png)
+A página usada para gerar o GIF e a imagem está em `tools/demo-terminal.html`.
 
 ## Como rodar
 
